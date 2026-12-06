@@ -12,4 +12,4 @@ To use Deflector, you need to set up an automation in the Shortcuts app. The aut
 
 ## License
 
-This application is licensed under the [MIT License](https://github.com/Cizzuk/Deflector/blob/main/LICENSE).
+This application is licensed under the [CC0 1.0 Universal](https://github.com/Cizzuk/Deflector/blob/main/LICENSE).
