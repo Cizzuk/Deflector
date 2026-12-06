@@ -20,6 +20,7 @@ struct LiveActivityIslandIconSettingsView: View {
                 Toggle(isOn: $isOnCustomize) {
                     Text("Customize Dynamic Island Icons")
                 }
+                .tint(.dropblue)
                 .onChange(of: isOnCustomize) {
                     if isOnCustomize {
                         userSettings.liveActivityIslandIcons = .deviceDefault
@@ -61,6 +62,7 @@ struct LiveActivityIslandIconSettingsView: View {
                     ) {
                         Text("Leading Icon")
                     }
+                    .tint(.dropblue)
 
                     Toggle(
                         isOn: Binding(
@@ -70,6 +72,7 @@ struct LiveActivityIslandIconSettingsView: View {
                     ) {
                         Text("Trailing Icon")
                     }
+                    .tint(.dropblue)
                 }
 
                 Section("Minimal") {
@@ -81,6 +84,7 @@ struct LiveActivityIslandIconSettingsView: View {
                     ) {
                         Text("Minimal Icon")
                     }
+                    .tint(.dropblue)
                 }
             }
         }

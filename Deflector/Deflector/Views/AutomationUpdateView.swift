@@ -129,6 +129,7 @@ struct AutomationUpdateView: View {
                 ToolbarItemGroup(placement: .bottomBar) {
                     Spacer()
                     Button("Done", action: { dismiss() })
+                        .tint(.dropblue)
                         .buttonStyle(.glassProminent)
                         .padding()
                 }

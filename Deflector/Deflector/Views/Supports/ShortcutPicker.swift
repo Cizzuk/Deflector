@@ -133,6 +133,7 @@ struct ShortcutPicker: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm, action: { close() })
+                        .tint(.dropblue)
                         .buttonStyle(.glassProminent)
                         .keyboardShortcut(.defaultAction)
                 }
