@@ -36,6 +36,7 @@ struct LiveActivityIslandIconSettingsView: View {
                         DynamicIslandPreview(
                             compactLeading: .constant(userSettings.liveActivityIslandIcons?.compactLeading ?? false),
                             compactTrailing: .constant(userSettings.liveActivityIslandIcons?.compactTrailing ?? false),
+                            minimal: .constant(userSettings.liveActivityIslandIcons?.minimal ?? false),
                             dynamicIslandType: $previewType,
                         )
                     }
