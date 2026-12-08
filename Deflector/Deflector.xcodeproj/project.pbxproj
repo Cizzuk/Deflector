@@ -12,7 +12,6 @@
 		7A094ED33072127200E51E28 /* Deflector Watch Widget Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A094EC63072127100E51E28 /* Deflector Watch Widget Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7A193EC1302E9D340041A05B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7A193EC0302E9D340041A05B /* WidgetKit.framework */; };
 		7A193EC3302E9D340041A05B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7A193EC2302E9D340041A05B /* SwiftUI.framework */; };
-		7A193ECE302E9D360041A05B /* Deflector Widget Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7A193EBE302E9D340041A05B /* Deflector Widget Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7A25B8B43068BE6B000AFEB9 /* Deflector Watch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 7A25B8AA3068BE6A000AFEB9 /* Deflector Watch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -23,13 +22,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 7A094EC53072127100E51E28;
 			remoteInfo = "Deflector Watch WidgetExtensionExtension";
-		};
-		7A193ECC302E9D360041A05B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 000000000000000000000000 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7A193EBD302E9D340041A05B;
-			remoteInfo = WidgetExtensionExtension;
 		};
 		7A25B8B23068BE6B000AFEB9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -55,7 +47,6 @@
 			dstPath = "";
 			dstSubfolder = PlugIns;
 			files = (
-				7A193ECE302E9D360041A05B /* Deflector Widget Extension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 		};
@@ -254,11 +245,11 @@
 				000000000000000140000000 /* Resources */,
 				7A193ED3302E9D360041A05B /* Embed Foundation Extensions */,
 				7A25B8B53068BE6B000AFEB9 /* Embed Watch Content */,
+				7AE251C430C8366C004F5479 /* ShellScript */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				7A193ECD302E9D360041A05B /* PBXTargetDependency */,
 				7A25B8B33068BE6B000AFEB9 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
@@ -399,6 +390,22 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		7AE251C430C8366C004F5479 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			inputPaths = (
+				"",
+			);
+			shellPath = /bin/sh;
+			shellScript = (
+				"# Type a script or drag a script file from your workspace to insert its path.",
+				"./PrebuiltExtensions/Inject.sh",
+				"",
+			);
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		000000000000000120000000 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -427,11 +434,6 @@
 			isa = PBXTargetDependency;
 			target = 7A094EC53072127100E51E28 /* Deflector Watch Widget Extension */;
 			targetProxy = 7A094ED13072127200E51E28 /* PBXContainerItemProxy */;
-		};
-		7A193ECD302E9D360041A05B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 7A193EBD302E9D340041A05B /* Deflector Widget Extension */;
-			targetProxy = 7A193ECC302E9D360041A05B /* PBXContainerItemProxy */;
 		};
 		7A25B8B33068BE6B000AFEB9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -589,6 +591,7 @@
 				CURRENT_PROJECT_VERSION = 29;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Deflector/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
@@ -633,6 +636,7 @@
 				CURRENT_PROJECT_VERSION = 29;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Deflector/Info.plist;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
