@@ -16,7 +16,8 @@ xcodebuild \
   -arch arm64 \
   -configuration "Release" \
   -derivedDataPath "$DERIVED_DIR/iphoneos" \
-  CODE_SIGNING_ALLOWED=NO
+  CODE_SIGNING_ALLOWED=NO \
+  DEBUG_INFORMATION_FORMAT=dwarf-with-dsym
 
 # Simulator
 xcodebuild \
@@ -26,4 +27,5 @@ xcodebuild \
   -arch arm64 \
   -configuration "Debug" \
   -derivedDataPath "$DERIVED_DIR/iphonesimulator" \
-  CODE_SIGNING_ALLOWED=NO
+  CODE_SIGNING_ALLOWED=NO \
+  DEBUG_INFORMATION_FORMAT=dwarf-with-dsym
