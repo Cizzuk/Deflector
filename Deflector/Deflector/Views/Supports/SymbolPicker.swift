@@ -106,41 +106,43 @@ struct SymbolPicker: View {
                 SymbolButtonsGrid(
                     "Maps",
                     [
-                        "car.fill", "bus.fill", "tram.fill", "bicycle", "map.fill", "figure.walk", "location.fill", "mappin.and.ellipse", "arrow.up.and.down.and.arrow.left.and.right", "point.topleft.down.to.point.bottomright.curvepath",
+                        "car.fill", "bus.fill", "bus.doubledecker.fill", "tram.fill", "bicycle", "fuelpump.fill", "binoculars.fill", "map.fill", "figure.walk", "figure.walk.suitcase.rolling", "location.fill", "mappin.and.ellipse", "arrow.up.and.down.and.arrow.left.and.right", "arrow.turn.up.right", "waveform", "app.connected.to.app.below.fill", "point.topleft.down.to.point.bottomright.curvepath", "point.bottomleft.forward.to.point.topright.scurvepath",
                     ])
 
                 SymbolButtonsGrid(
                     "Devices",
                     [
-                        "applewatch", "macbook", "keyboard.fill", "printer.fill", "server.rack", "gamecontroller.fill", "headphones", "ear.fill", "hifispeaker.fill", "earpods", "airpods", "airpods.pro", "appletv.fill", "homepod.fill", "iphone", "apps.iphone", "ipad", "ipad.landscape", "ipod", "mediastick", "tv", "vision.pro", "arcade.stick.console.fill", "pc", "homepod.mini.fill",
+                        "car.fill", "car.2.fill", "bolt.car.fill", "applewatch", "macbook", "keyboard.fill", "printer.fill", "server.rack", "gamecontroller.fill", "headphones", "ear.fill", "hifispeaker.fill", "earpods", "airpods", "airpods.pro", "appletv.fill", "homepod.fill", "applewatch.radiowaves.left.and.right", "iphone", "iphone.radiowaves.left.and.right", "apps.iphone", "ipad", "ipad.landscape", "ipod", "scanner.fill", "applewatch.side.right", "mediastick", "tv", "vision.pro", "arcade.stick.console.fill", "pc", "homepod.mini.fill", "homepod.2.fill", "flipphone",
                     ])
 
                 SymbolButtonsGrid(
                     "Transportation",
                     [
-                        "car.fill", "bolt.car.fill", "bus.fill", "tram.fill", "bicycle", "motorcycle.fill", "airplane", "sailboat.fill", "fuelpump.fill", "airplane.ticket.fill", "figure.walk", "figure.wave", "scooter", "ferry.fill", "truck.box.fill", "ev.charger.fill",
+                        "car.fill", "car.2.fill", "bolt.car.fill", "bus.fill", "bus.doubledecker.fill", "tram.fill", "bicycle", "motorcycle.fill", "airplane", "sailboat.fill", "fuelpump.fill", "airplane.landed", "airplane.cloud", "airplane.ticket.fill", "airplaneseat", "car.ferry.fill", "figure.walk", "figure.walk.suitcase.rolling", "figure.wave", "moped.fill", "scooter", "airplane.departure", "airplane.arrival", "cablecar.fill", "lightrail.fill", "ferry.fill", "truck.box.fill", "ev.charger.fill",
                     ])
 
-                //                SymbolButtonsGrid("Automotive", [
-                //                    ""
-                //                ])
+                SymbolButtonsGrid(
+                    "Automotive",
+                    [
+                        "car.fill", "car.2.fill", "bolt.car.fill", "fuelpump.fill", "key.fill", "gauge.with.dots.needle.bottom.50percent", "gauge.with.dots.needle.67percent", "exclamationmark.triangle.fill", "fan.fill", "horn.fill", "snowflake", "ev.charger.fill", "road.lanes", "key.radiowaves.forward.fill", "engine.combustion.fill", "oilcan.fill", "convertible.side.fill",
+                    ])
 
                 SymbolButtonsGrid(
                     "Health",
                     [
-                        "cross.fill", "ear.fill", "heart.fill", "pills.fill", "bandage.fill", "stethoscope", "syringe.fill", "facemask.fill", "bed.double.fill", "brain.fill", "staroflife.fill", "list.bullet.clipboard", "medical.thermometer.fill", "heart.text.clipboard.fill", "ivfluid.bag.fill", "apple.meditate",
+                        "cross.fill", "ear.fill", "heart.fill", "pills.fill", "cross.vial.fill", "bandage.fill", "stethoscope", "syringe.fill", "facemask.fill", "bed.double.fill", "heart.badge.bolt", "brain.filled.head.profile", "brain.fill", "staroflife.fill", "list.bullet.clipboard.fill", "medical.thermometer.fill", "heart.text.clipboard.fill", "ivfluid.bag.fill", "apple.meditate", "sparkle.text.clipboard",
                     ])
 
                 SymbolButtonsGrid(
                     "Objects & Tools",
                     [
-                        "sailboat.fill", "building.2.fill", "cart.fill", "takeoutbag.and.cup.and.straw.fill", "bag.fill", "fork.knife", "fuelpump.fill", "umbrella.fill", "signpost.right.and.left.fill", "film.fill", "camera.fill", "document.on.clipboard.fill", "calendar", "paperplane.fill", "briefcase.fill", "folder.fill", "creditcard.fill", "printer.fill", "internaldrive.fill", "externaldrive.connected.to.line.below.fill", "archivebox.fill", "cube.fill", "gamecontroller.fill", "puzzlepiece.extension.fill", "headphones", "speaker.wave.1.fill", "speaker.wave.2.fill", "speaker.wave.3.fill", "speaker.slash.fill", "speaker.fill", "books.vertical.fill", "book.fill", "book.closed.fill", "eyeglasses", "ticket.fill", "theatermasks.fill", "dice.fill", "tennisball.fill", "lifepreserver.fill", "clock.fill", "alarm.fill", "stopwatch.fill", "bell.fill", "trophy.fill", "lightbulb.fill", "flag.fill", "tag.fill", "key.fill", "hourglass", "lock.fill", "lock.open.fill", "battery.100percent", "wand.and.sparkles", "wand.and.rays", "paintbrush.fill", "pencil", "paperclip", "scissors", "magnifyingglass", "link", "hammer.fill", "gear", "trash.fill", "cup.and.saucer.fill", "carrot.fill", "birthday.cake.fill", "wineglass.fill", "hanger", "washer.fill", "stove.fill", "tshirt.fill", "bathtub.fill", "pills.fill", "cross.vial.fill", "bandage.fill", "inhaler.fill", "stethoscope", "syringe.fill", "facemask.fill", "graduationcap.fill", "gift.fill", "bed.double.fill", "map.fill", "gauge.with.dots.needle.bottom.50percent", "gauge.with.dots.needle.67percent", "barometer", "pad.header", "text.pad.header", "radio.fill", "suitcase.rolling.and.suitcase.fill", "pet.carrier.fill", "theatermask.and.paintbrush", "poweroutlet.strip", "heater.vertical.fill", "spigot.fill", "chair.fill", "robotic.vacuum.fill", "receipt.fill", "pizza.slice.fill", "bookmark.fill", "document.fill", "mappin.and.ellipse", "crop", "camera.filters", "timer", "square.and.pencil", "dial.low.fill", "dial.high.fill", "camera.viewfinder", "eraser.fill", "clipboard.fill", "list.bullet.clipboard.fill", "photo.artframe", "dumbbell.fill", "duffle.bag.fill", "flag.2.crossed.fill", "flashlight.on.fill", "paintpalette.fill", "gearshape.fill", "metronome.fill", "pianokeys", "paintbrush.pointed.fill", "lamp.ceiling.fill", "fan.fill", "fan.ceiling.fill", "balloon.fill", "fireworks", "party.popper.fill", "popcorn.fill", "sofa.fill", "watch.analog", "guitars.fill", "horn.fill", "teddybear.fill", "crown.fill", "movieclapper.fill", "compass.drawing", "battery.25percent", "battery.100percent.bolt", "medical.thermometer.fill", "calendar.and.person", "fire.extinguisher.fill", "wallet.bifold.fill", "heart.text.clipboard.fill", "ev.charger.fill", "flag.pattern.checkered", "arcade.stick.console.fill", "personalhotspot", "antenna.radiowaves.left.and.right", "oven.fill", "microwave.fill", "toilet.fill", "medal.fill", "fossil.shell.fill", "key.radiowaves.forward.fill", "bell.badge.waveform.fill", "bell.slash.fill", "bell.and.waves.left.and.right.fill", "mug.fill", "basket.fill", "cabinet.fill", "pin.fill", "waterbottle.fill", "sdcard.fill", "simcard.fill", "scalemass.fill", "shower.handheld.fill", "ivfluid.bag.fill", "globe.desk.fill", "shield.fill",
+                        "sailboat.fill", "building.2.fill", "cart.fill", "takeoutbag.and.cup.and.straw.fill", "bag.fill", "fork.knife", "fuelpump.fill", "umbrella.fill", "signpost.right.and.left.fill", "film.fill", "camera.fill", "document.on.clipboard.fill", "calendar", "paperplane.fill", "briefcase.fill", "folder.fill", "creditcard.fill", "printer.fill", "internaldrive.fill", "externaldrive.connected.to.line.below.fill", "archivebox.fill", "cube.fill", "gamecontroller.fill", "puzzlepiece.extension.fill", "headphones", "speaker.wave.1.fill", "speaker.wave.2.fill", "speaker.wave.3.fill", "speaker.slash.fill", "speaker.fill", "books.vertical.fill", "book.fill", "book.closed.fill", "eyeglasses", "ticket.fill", "theatermasks.fill", "dice.fill", "tennisball.fill", "lifepreserver.fill", "clock.fill", "alarm.fill", "stopwatch.fill", "bell.fill", "trophy.fill", "lightbulb.fill", "flag.fill", "tag.fill", "key.fill", "hourglass", "lock.fill", "lock.open.fill", "battery.100percent", "wand.and.sparkles", "wand.and.rays", "paintbrush.fill", "pencil", "paperclip", "scissors", "magnifyingglass", "link", "hammer.fill", "gear", "trash.fill", "cup.and.saucer.fill", "carrot.fill", "birthday.cake.fill", "wineglass.fill", "hanger", "washer.fill", "stove.fill", "tshirt.fill", "bathtub.fill", "pills.fill", "cross.vial.fill", "bandage.fill", "inhaler.fill", "stethoscope", "syringe.fill", "facemask.fill", "graduationcap.fill", "gift.fill", "bed.double.fill", "map.fill", "gauge.with.dots.needle.bottom.50percent", "gauge.with.dots.needle.67percent", "barometer", "pad.header", "text.pad.header", "radio.fill", "suitcase.rolling.and.suitcase.fill", "pet.carrier.fill", "theatermask.and.paintbrush", "poweroutlet.strip", "heater.vertical.fill", "spigot.fill", "chair.fill", "robotic.vacuum.fill", "receipt.fill", "pizza.slice.fill", "bookmark.fill", "document.fill", "mappin.and.ellipse", "crop", "camera.filters", "timer", "square.and.pencil", "dial.low.fill", "dial.high.fill", "camera.viewfinder", "eraser.fill", "clipboard.fill", "list.bullet.clipboard.fill", "photo.artframe", "dumbbell.fill", "duffle.bag.fill", "flag.2.crossed.fill", "flashlight.on.fill", "paintpalette.fill", "gearshape.fill", "metronome.fill", "pianokeys", "paintbrush.pointed.fill", "lamp.ceiling.fill", "fan.fill", "fan.ceiling.fill", "balloon.fill", "fireworks", "party.popper.fill", "popcorn.fill", "sofa.fill", "watch.analog", "guitars.fill", "horn.fill", "teddybear.fill", "crown.fill", "movieclapper.fill", "compass.drawing", "battery.25percent", "battery.100percent.bolt", "medical.thermometer.fill", "calendar.and.person", "fire.extinguisher.fill", "wallet.bifold.fill", "heart.text.clipboard.fill", "ev.charger.fill", "flag.pattern.checkered", "arcade.stick.console.fill", "personalhotspot", "antenna.radiowaves.left.and.right", "oven.fill", "microwave.fill", "toilet.fill", "medal.fill", "fossil.shell.fill", "key.radiowaves.forward.fill", "bell.badge.waveform.fill", "bell.slash.fill", "bell.and.waves.left.and.right.fill", "mug.fill", "basket.fill", "cabinet.fill", "pin.fill", "waterbottle.fill", "sdcard.fill", "simcard.fill", "scalemass.fill", "beach.umbrella.fill", "shower.handheld.fill", "ivfluid.bag.fill", "globe.desk.fill", "cup.and.heat.waves.fill", "wrench.adjustable", "shield.fill", "sparkle.text.clipboard",
                     ])
 
                 SymbolButtonsGrid(
                     "Gaming",
                     [
-                        "house.fill", "gamecontroller.fill", "plus", "flag.2.crossed.fill", "xmark", "flag.pattern.checkered", "arcade.stick.console.fill", "gearshift.layout.sixspeed", "formfitting.gamecontroller.fill", "dpad.fill",
+                        "house.fill", "gamecontroller.fill", "plus", "flag.2.crossed.fill", "flag.pattern.checkered.2.crossed", "xmark", "flag.pattern.checkered", "arcade.stick.console.fill", "gearshift.layout.sixspeed", "formfitting.gamecontroller.fill", "dpad.fill",
                     ])
 
                 SymbolButtonsGrid(
@@ -164,7 +166,7 @@ struct SymbolPicker: View {
                 SymbolButtonsGrid(
                     "Variable",
                     [
-                        "thermometer.medium", "speaker.wave.1.fill", "speaker.wave.2.fill", "speaker.wave.3.fill", "wand.and.rays", "square.stack.3d.down.forward.fill", "ellipsis", "rays", "wifi", "airplay.audio", "waveform", "livephoto", "apple.homekit", "antenna.radiowaves.left.and.right", "key.radiowaves.forward.fill", "bell.badge.waveform.fill", "chart.bar.xaxis",
+                        "thermometer.medium", "speaker.wave.1.fill", "speaker.wave.2.fill", "speaker.wave.3.fill", "wand.and.rays", "square.stack.3d.down.forward.fill", "applewatch.radiowaves.left.and.right", "iphone.radiowaves.left.and.right", "ellipsis", "rays", "wifi", "airplay.audio", "waveform", "livephoto", "apple.homekit", "antenna.radiowaves.left.and.right", "key.radiowaves.forward.fill", "bell.badge.waveform.fill", "chart.bar.xaxis",
                     ])
 
                 SymbolButtonsGrid(
@@ -182,7 +184,7 @@ struct SymbolPicker: View {
                 SymbolButtonsGrid(
                     "Human",
                     [
-                        "shoeprints.fill", "ear.fill", "figure.stand", "figure.roll", "person.fill", "person.2.fill", "figure", "figure.dance", "brain.fill", "hand.raised.fill", "hand.raised.slash.fill", "hand.thumbsup.fill", "person.number.sign.rectangle", "person.badge.creditcard", "hand.point.up.braille.fill", "face.smiling", "figure.wave", "calendar.and.person", "person.crop.circle.badge.magnifyingglass.fill", "wheelchair", "hand.point.up.left.fill", "hand.tap.fill", "accessibility.fill",
+                        "shoeprints.fill", "ear.fill", "figure.stand", "figure.roll", "person.fill", "person.2.fill", "figure", "figure.dance", "brain.fill", "hand.raised.fill", "hand.raised.slash.fill", "hand.thumbsup.fill", "figure.walk.suitcase.rolling", "person.number.sign.rectangle", "person.badge.creditcard", "hand.point.up.braille.fill", "face.smiling", "figure.wave", "calendar.and.person", "person.crop.circle.badge.magnifyingglass.fill", "wheelchair", "hand.point.up.left.fill", "hand.tap.fill", "accessibility.fill",
                     ])
 
                 SymbolButtonsGrid(
@@ -252,7 +254,7 @@ struct SymbolPicker: View {
                 SymbolButtonsGrid(
                     "Symbols",
                     [
-                        "barcode", "qrcode", "square.and.arrow.down.fill", "square.and.arrow.up", "questionmark", "info", "square.grid.2x2.fill", "square.grid.4x3.fill", "point.3.filled.connected.trianglepath.dotted", "peacesign", "airplay.video", "music.note.list", "music.note", "waveform.path", "plus.square.fill.on.square.fill", "qrcode.viewfinder", "text.page.fill", "apple.terminal.fill", "applescript.fill", "building.classical.columns.fill", "finder", "shazam.logo.fill", "apple.intelligence", "suit.spade.fill", "suit.diamond.fill", "suit.club.fill", "sparkle",
+                        "square.2.layers.3d.fill", "barcode", "qrcode", "square.and.arrow.down.fill", "square.and.arrow.up", "questionmark", "info", "square.grid.2x2.fill", "square.grid.4x3.fill", "point.3.filled.connected.trianglepath.dotted", "peacesign", "airplay.video", "music.note.list", "music.note", "waveform.path", "plus.square.fill.on.square.fill", "qrcode.viewfinder", "text.page.fill", "apple.terminal.fill", "applescript.fill", "building.classical.columns.fill", "finder", "shazam.logo.fill", "apple.intelligence", "suit.spade.fill", "suit.diamond.fill", "suit.club.fill", "sparkle",
                     ])
 
                 SymbolButtonsGrid(

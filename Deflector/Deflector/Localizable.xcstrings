@@ -458,6 +458,16 @@
         }
       }
     },
+    "Automotive" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動車"
+          }
+        }
+      }
+    },
     "Available only in Japan. You can change the voice assistant assigned to the Side Button. Use a shortcut to access your favorite voice assistant." : {
       "localizations" : {
         "ja" : {
