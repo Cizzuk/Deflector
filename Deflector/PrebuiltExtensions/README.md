@@ -19,7 +19,7 @@ iOS 27 SDK以降でビルドされたWidget Extensionでは、Live Activityの`c
 5. (27) `Deflector.xcodeproj`を開いてビルド
 6. (27) Run Script Phaseで`Inject.sh`が実行され、App Extensionが注入される
 
-Deflector Widget ExtensionやSharedが更新された場合は毎回行う。念の為Archive前に毎回やる事を推奨。
+Deflector Widget ExtensionやShared、バージョンやビルド番号が更新された場合は毎回行う。念のためArchive前に毎回やる事を推奨。
 
 ## 戻す場合
 
@@ -32,7 +32,7 @@ iOS 26 SDKによるビルドをやめてiOS 27 SDK以降でビルドする場合
 - Build Phasesから`./PrebuiltExtensions/Inject.sh`のRun Scriptを削除
 - Build SettingsのUser Script SandboxingをYesに戻す
 
-### Live Activityの規定値関連
+### ソースコード
 
 関連commit: [0442c193adb46387cea5bfaf7430a4c9d2d436b6](https://forgejo.cizzuk.net/Cizzuk/Deflector/commit/0442c193adb46387cea5bfaf7430a4c9d2d436b6)
 
