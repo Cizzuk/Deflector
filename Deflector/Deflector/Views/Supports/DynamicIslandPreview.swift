@@ -13,15 +13,18 @@ struct DynamicIslandPreview: View {
 
     @Binding var compactLeading: Bool
     @Binding var compactTrailing: Bool
+    @Binding var minimal: Bool
     @Binding var dynamicIslandType: DeviceInfo.DynamicIslandType
 
     init(
         compactLeading: Binding<Bool>,
         compactTrailing: Binding<Bool>,
+        minimal: Binding<Bool>,
         dynamicIslandType: Binding<DeviceInfo.DynamicIslandType> = .constant(DeviceInfo.dynamicIslandType)
     ) {
         self._compactLeading = compactLeading
         self._compactTrailing = compactTrailing
+        self._minimal = minimal
         self._dynamicIslandType = dynamicIslandType
     }
 
@@ -89,7 +92,8 @@ struct DynamicIslandPreview: View {
         trailing: Bool,
         topMargin: CGFloat,
     ) -> some View {
-        let totalHeight: CGFloat = topMargin + 80
+        // let totalHeight: CGFloat = topMargin + 80 // iOS 27 SDK
+        let totalHeight: CGFloat = topMargin + 38 // iOS 26 SDK
         return ZStack {
             Capsule()
                 .fill(Color.black)
@@ -121,12 +125,13 @@ struct DynamicIslandPreview: View {
                         .foregroundStyle(.dropblue)
                         .transition(.blurReplace)
                 } else {
-                    Spacer().frame(width: 38, height: 34)
+                    // Spacer().frame(width: 38, height: 34) // iOS 27 SDK
                 }
             }
         }
         .animation(.bouncy, value: compactLeading)
         .animation(.bouncy, value: compactTrailing)
+        .animation(.bouncy, value: minimal)
     }
 
     var body: some View {
@@ -145,15 +150,29 @@ struct DynamicIslandPreview: View {
             )
         case .vertical:
             HStack(alignment: .center, spacing: 0) {
+                // iOS 27 SDK
+                // makeVerticalIsland(
+                //     leading: compactLeading,
+                //     trailing: compactTrailing,
+                //     topMargin: 40
+                // )
+                // Spacer().frame(maxWidth: 50)
+                // makeVerticalIsland(
+                //     leading: compactLeading,
+                //     trailing: compactTrailing,
+                //     topMargin: 0
+                // )
+
+                // iOS 26 SDK
                 makeVerticalIsland(
-                    leading: compactLeading,
-                    trailing: compactTrailing,
-                    topMargin: 42
+                    leading: minimal,
+                    trailing: false,
+                    topMargin: 40
                 )
                 Spacer().frame(maxWidth: 50)
                 makeVerticalIsland(
-                    leading: compactLeading,
-                    trailing: compactTrailing,
+                    leading: minimal,
+                    trailing: false,
                     topMargin: 0
                 )
             }

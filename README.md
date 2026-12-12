@@ -12,4 +12,8 @@ To use Deflector, you need to set up an automation in the Shortcuts app. The aut
 
 ## License
 
-This application is licensed under the [MIT License](https://github.com/Cizzuk/Deflector/blob/main/LICENSE).
+This application is licensed under the [CC0 1.0 Universal](LICENSE).
+
+## Build
+
+To build Deflector, pre-building the Widget Extension with the iOS 26 SDK is needed. [More information...](Deflector/PrebuiltExtensions/README.md)

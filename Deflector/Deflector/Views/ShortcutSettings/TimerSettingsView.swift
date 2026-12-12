@@ -223,6 +223,7 @@ struct TimerEditorView: View {
                         role: .confirm,
                         action: { Task { if await vm.schedule() { dismiss() } } }
                     )
+                    .tint(.dropblue)
                     .disabled(!vm.canSchedule)
                     .keyboardShortcut(.defaultAction)
                 }

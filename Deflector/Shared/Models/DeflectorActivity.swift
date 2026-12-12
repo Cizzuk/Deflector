@@ -26,11 +26,13 @@ struct DeflectorActivityIslandIcons: Codable, Equatable, Hashable {
         let placementForModel: [DynamicIslandMode] = {
             switch DeviceInfo.dynamicIslandType {
             case .vertical:
-                return [.compactLeading, .compactTrailing, .minimal]
+                // return [.compactLeading, .compactTrailing, .minimal] // iOS 27 SDK
+                return [.compactLeading, .minimal] // iOS 26 SDK
             case .horizontal:
                 return [.minimal]
             default:
-                return [.compactLeading, .minimal]
+                // return [.compactLeading, .minimal] // iOS 27 SDK
+                return [.minimal] // iOS 26 SDK
             }
         }()
 

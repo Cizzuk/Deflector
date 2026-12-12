@@ -125,6 +125,7 @@ struct LiveActivitySettingsView: View {
                     Toggle(isOn: $userSettings.liveActivityUseDifferentOnIsland) {
                         Text("Use Different Shortcuts on Dynamic Island")
                     }
+                    .tint(.dropblue)
 
                     if userSettings.liveActivityUseDifferentOnIsland {
                         ShortcutList(
@@ -155,9 +156,11 @@ struct LiveActivitySettingsView: View {
                     Toggle(isOn: $userSettings.liveActivityUseBlackBackground) {
                         Text("Use Black Background on Lock Screen")
                     }
+                    .tint(.dropblue)
                     Toggle(isOn: $userSettings.liveActivityShowShortcutNames) {
                         Text("Show Shortcut Names")
                     }
+                    .tint(.dropblue)
                     NavigationLink(destination: LiveActivityIslandIconSettingsView()) {
                         HStack {
                             Text("Dynamic Island Icons")
