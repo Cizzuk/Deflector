@@ -106,19 +106,17 @@ struct LiveActivitySettingsView: View {
                         shortcutPickerText: $shortcutPickerText
                     )
 
-                    if userSettings.liveActivityButtons.count < 4 {
-                        Button(action: {
-                            if shortcutPickerID == nil {
-                                let newButton = DeflectorActivityButton(shortcutName: "")
-                                userSettings.liveActivityButtons.append(newButton)
-                                shortcutPickerID = newButton.id
-                                shortcutPickerText = newButton.shortcutName
-                            }
-                        }) {
-                            Label("Add Shortcut", systemImage: "plus")
+                    Button(action: {
+                        if shortcutPickerID == nil {
+                            let newButton = DeflectorActivityButton(shortcutName: "")
+                            userSettings.liveActivityButtons.append(newButton)
+                            shortcutPickerID = newButton.id
+                            shortcutPickerText = newButton.shortcutName
                         }
-                        .keyboardShortcut("n", modifiers: [.command])
+                    }) {
+                        Label("Add Shortcut", systemImage: "plus")
                     }
+                    .keyboardShortcut("n", modifiers: [.command])
                 }
 
                 Section {
@@ -136,19 +134,17 @@ struct LiveActivitySettingsView: View {
                             shortcutPickerText: $shortcutPickerText
                         )
 
-                        if userSettings.liveActivityIslandButtons.count < 4 {
-                            Button(action: {
-                                if shortcutPickerID == nil {
-                                    let newButton = DeflectorActivityButton(shortcutName: "")
-                                    userSettings.liveActivityIslandButtons.append(newButton)
-                                    shortcutPickerID = newButton.id
-                                    shortcutPickerText = newButton.shortcutName
-                                }
-                            }) {
-                                Label("Add Shortcut", systemImage: "plus")
+                        Button(action: {
+                            if shortcutPickerID == nil {
+                                let newButton = DeflectorActivityButton(shortcutName: "")
+                                userSettings.liveActivityIslandButtons.append(newButton)
+                                shortcutPickerID = newButton.id
+                                shortcutPickerText = newButton.shortcutName
                             }
-                            .keyboardShortcut("n", modifiers: [.command, .shift])
+                        }) {
+                            Label("Add Shortcut", systemImage: "plus")
                         }
+                        .keyboardShortcut("n", modifiers: [.command, .shift])
                     }
                 }
 

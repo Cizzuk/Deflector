@@ -19,7 +19,7 @@ struct DeflectorActivityWidget: Widget {
         var isDynamicIsland: Bool = false
 
         var body: some View {
-            let horizontalPadding: CGFloat = activityFamily == .small ? 0 : 40
+            let horizontalPadding: CGFloat = activityFamily == .small ? 0 : buttons.count > 4 ? 20 : 40
             let topPadding: CGFloat = isDynamicIsland ? 0 : 20
             let bottomPadding: CGFloat = isDynamicIsland ? (showLabel ? 15 : 18) : 20
 
