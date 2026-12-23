@@ -16,13 +16,19 @@ struct DeflectorActivityWidget: Widget {
         @Environment(\.activityFamily) var activityFamily
         var buttons: [DeflectorActivityButton]
         var showLabel: Bool = true
+        var isDynamicIsland: Bool = false
 
         var body: some View {
-            let columns = Array(repeating: GridItem(.flexible()), count: buttons.count)
+            let horizontalPadding: CGFloat = activityFamily == .small ? 0 : isDynamicIsland ? 20 : 40
+            let outerPadding: CGFloat = isDynamicIsland ? 0 : 20
+            let topPadding: CGFloat = outerPadding
+            let bottomPadding: CGFloat = isDynamicIsland ? (showLabel ? 15 : 18) : outerPadding
 
-            LazyVGrid(columns: columns, alignment: .center, spacing: 10) {
+            HStack(spacing: 0) {
                 ForEach(buttons) { button in
                     let color = ColorHelper.uInt32ToColor(button.color)
+                    let isFirst = button.id == buttons.first?.id
+                    let isLast = button.id == buttons.last?.id
                     Button(intent: SendDeflectionNotificationIntent(shortcutName: button.shortcutName)) {
                         VStack(spacing: 2) {
                             let symbolImage = SymbolHelper.getSymbolImage(button.symbol)
@@ -59,12 +65,19 @@ struct DeflectorActivityWidget: Widget {
                                     .foregroundStyle(color)
                             }
                         }
+                        .padding(.leading, (isFirst ? horizontalPadding : 0) + outerPadding)
+                        .padding(.trailing, (isLast ? horizontalPadding : 0) + outerPadding)
+                        .padding(.top, topPadding)
+                        .padding(.bottom, bottomPadding)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .tint(ColorHelper.uInt32ToColor(button.color))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
-            .padding(.horizontal, activityFamily == .small ? 0 : 20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 
@@ -89,8 +102,8 @@ struct DeflectorActivityWidget: Widget {
 
                 switch dynamicIsland {
                 case .expanded:
-                    ShortcutButtons(buttons: buttons, showLabel: showLabel)
-                        .padding(.bottom, showLabel ? 15 : 18)
+                    ShortcutButtons(buttons: buttons, showLabel: showLabel, isDynamicIsland: true)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .compactLeading:
                     if islandIcons.compactLeading {
                         Image(systemName: deflectorSymbol)
@@ -135,8 +148,8 @@ struct DeflectorActivityWidget: Widget {
                 let blackBackground = context.attributes.blackBackground
                 let buttons = context.state.buttons
 
-                ShortcutButtons(buttons: buttons, showLabel: showLabel)
-                    .padding(20)
+                ShortcutButtons(buttons: buttons, showLabel: showLabel, isDynamicIsland: false)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .activityBackgroundTint((blackBackground || isSmall) ? .black : .clear)
             }
         }
