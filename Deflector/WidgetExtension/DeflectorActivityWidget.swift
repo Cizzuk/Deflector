@@ -15,6 +15,7 @@ struct DeflectorActivityWidget: Widget {
     struct ShortcutButtons: View {
         @Environment(\.activityFamily) var activityFamily
         var buttons: [DeflectorActivityButton]
+        var pressedButtonID: UUID? = nil
         var showLabel: Bool = true
         var isDynamicIsland: Bool = false
 
@@ -28,9 +29,15 @@ struct DeflectorActivityWidget: Widget {
                     let color = ColorHelper.uInt32ToColor(button.color)
                     let isFirst = button.id == buttons.first?.id
                     let isLast = button.id == buttons.last?.id
-                    Button(intent: SendDeflectionNotificationIntent(shortcutName: button.shortcutName)) {
+                    Button(intent: SendDeflectionNotificationIntent(shortcutName: button.shortcutName, buttonID: button.id)) {
                         VStack(spacing: 2) {
-                            let symbolImage = SymbolHelper.getSymbolImage(button.symbol)
+                            let symbolImage = {
+                                if button.id == pressedButtonID {
+                                    return SymbolHelper.getSymbolImage("checkmark")
+                                } else {
+                                    return SymbolHelper.getSymbolImage(button.symbol)
+                                }
+                            }()
                             let size: CGFloat = activityFamily == .small ? 26 : 38
                             if symbolImage.type != .none {
                                 Label {
@@ -78,6 +85,7 @@ struct DeflectorActivityWidget: Widget {
                     }
                     .buttonStyle(.plain)
                     .tint(ColorHelper.uInt32ToColor(button.color))
+                    .opacity(button.id == pressedButtonID ? 0.5 : 1.0)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -92,6 +100,7 @@ struct DeflectorActivityWidget: Widget {
         var body: some View {
             let isSmall = activityFamily == .small
             let showLabel = context.attributes.showShortcutNames
+            let pressedButtonID = context.state.pressedButtonID
 
             if let dynamicIsland {
                 let islandIcons = context.attributes.islandIcons ?? .deviceDefault
@@ -105,7 +114,7 @@ struct DeflectorActivityWidget: Widget {
 
                 switch dynamicIsland {
                 case .expanded:
-                    ShortcutButtons(buttons: buttons, showLabel: showLabel, isDynamicIsland: true)
+                    ShortcutButtons(buttons: buttons, pressedButtonID: pressedButtonID, showLabel: showLabel, isDynamicIsland: true)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .compactLeading:
                     if islandIcons.compactLeading {
@@ -151,7 +160,7 @@ struct DeflectorActivityWidget: Widget {
                 let blackBackground = context.attributes.blackBackground
                 let buttons = context.state.buttons
 
-                ShortcutButtons(buttons: buttons, showLabel: showLabel, isDynamicIsland: false)
+                ShortcutButtons(buttons: buttons, pressedButtonID: pressedButtonID, showLabel: showLabel, isDynamicIsland: false)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .activityBackgroundTint((blackBackground || isSmall) ? .black : .clear)
             }

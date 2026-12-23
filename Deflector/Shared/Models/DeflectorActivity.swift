@@ -48,6 +48,7 @@ nonisolated struct DeflectorActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         var buttons: [DeflectorActivityButton]
         var islandButtons: [DeflectorActivityButton]?
+        var pressedButtonID: UUID? = nil
     }
 
     var blackBackground: Bool
