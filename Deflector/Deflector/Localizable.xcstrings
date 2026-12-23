@@ -518,6 +518,16 @@
         }
       }
     },
+    "Change Icon" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アイコンを変更する"
+          }
+        }
+      }
+    },
     "Cizzuk" : {
       "localizations" : {
         "en" : {

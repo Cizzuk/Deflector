@@ -15,17 +15,20 @@ struct DynamicIslandPreview: View {
     @Binding var compactTrailing: Bool
     @Binding var minimal: Bool
     @Binding var dynamicIslandType: DeviceInfo.DynamicIslandType
+    var symbol: String = deflectorSymbol
 
     init(
         compactLeading: Binding<Bool>,
         compactTrailing: Binding<Bool>,
         minimal: Binding<Bool>,
-        dynamicIslandType: Binding<DeviceInfo.DynamicIslandType> = .constant(DeviceInfo.dynamicIslandType)
+        dynamicIslandType: Binding<DeviceInfo.DynamicIslandType> = .constant(DeviceInfo.dynamicIslandType),
+        symbol: String = deflectorSymbol
     ) {
         self._compactLeading = compactLeading
         self._compactTrailing = compactTrailing
         self._minimal = minimal
         self._dynamicIslandType = dynamicIslandType
+        self.symbol = symbol
     }
 
     private func makeHorizontalIsland(
@@ -48,7 +51,7 @@ struct DynamicIslandPreview: View {
 
             HStack(alignment: .center, spacing: 0) {
                 if leading {
-                    Image(systemName: deflectorSymbol)
+                    Image(systemName: symbol)
                         .resizable()
                         .scaledToFit()
                         .padding(.trailing, 2)
@@ -65,10 +68,10 @@ struct DynamicIslandPreview: View {
                 Spacer().frame(width: centerMargin)
 
                 if trailing {
-                    Image(systemName: leading ? "square.2.layers.3d" : deflectorSymbol)
+                    Image(systemName: leading ? "square.2.layers.3d" : symbol)
                         .resizable()
                         .scaledToFit()
-                        .id(leading ? "square.2.layers.3d" : deflectorSymbol)
+                        .id(leading ? "square.2.layers.3d" : symbol)
                         .padding(.leading, 2)
                         .frame(width: 18, height: 18)
                         .padding(.trailing, 11)
@@ -93,7 +96,7 @@ struct DynamicIslandPreview: View {
         topMargin: CGFloat,
     ) -> some View {
         // let totalHeight: CGFloat = topMargin + 80 // iOS 27 SDK
-        let totalHeight: CGFloat = topMargin + 38 // iOS 26 SDK
+        let totalHeight: CGFloat = topMargin + 38  // iOS 26 SDK
         return ZStack {
             Capsule()
                 .fill(Color.black)
@@ -104,7 +107,7 @@ struct DynamicIslandPreview: View {
                 Spacer().frame(height: topMargin)
 
                 if leading {
-                    Image(systemName: deflectorSymbol)
+                    Image(systemName: symbol)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 18, height: 18)
@@ -116,10 +119,10 @@ struct DynamicIslandPreview: View {
                 }
 
                 if trailing {
-                    Image(systemName: leading ? "square.2.layers.3d" : deflectorSymbol)
+                    Image(systemName: leading ? "square.2.layers.3d" : symbol)
                         .resizable()
                         .scaledToFit()
-                        .id(leading ? "square.2.layers.3d" : deflectorSymbol)
+                        .id(leading ? "square.2.layers.3d" : symbol)
                         .frame(width: 18, height: 18)
                         .padding(.vertical, 8)
                         .foregroundStyle(.dropblue)

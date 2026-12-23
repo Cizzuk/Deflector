@@ -13,6 +13,8 @@ struct LiveActivityIslandIconSettingsView: View {
 
     @State private var isOnCustomize = UserSettings.shared.liveActivityIslandIcons != nil
     @State private var previewType: DeviceInfo.DynamicIslandType = DeviceInfo.dynamicIslandType
+    @State private var isShowingSymbolPicker = false
+    @State private var symbolPickerText: String = deflectorSymbol
 
     var body: some View {
         List {
@@ -38,6 +40,7 @@ struct LiveActivityIslandIconSettingsView: View {
                             compactTrailing: .constant(userSettings.liveActivityIslandIcons?.compactTrailing ?? false),
                             minimal: .constant(userSettings.liveActivityIslandIcons?.minimal ?? false),
                             dynamicIslandType: $previewType,
+                            symbol: userSettings.liveActivityIslandIcons?.symbol ?? deflectorSymbol
                         )
                     }
                     .accessibilityElement(children: .combine)
@@ -87,9 +90,54 @@ struct LiveActivityIslandIconSettingsView: View {
                     }
                     .tint(.dropblue)
                 }
+
+                Section {
+                    Toggle(
+                        isOn: Binding(
+                            get: { userSettings.liveActivityIslandIcons?.symbol != nil },
+                            set: { isOn in
+                                userSettings.liveActivityIslandIcons?.symbol = isOn ? defaultShortcutSymbol : nil
+                            }
+                        )
+                    ) {
+                        Text("Change Icon")
+                    }
+                    .tint(.dropblue)
+
+                    if let symbol = userSettings.liveActivityIslandIcons?.symbol {
+                        HStack {
+                            Text("Symbol")
+                            Spacer()
+                            Button(action: {
+                                symbolPickerText = symbol
+                                isShowingSymbolPicker = true
+                            }) {
+                                Label {
+                                    Text("Symbol")
+                                } icon: {
+                                    let symbolImage = SymbolHelper.getSymbolImage(symbol, allowCustom: false)
+                                    symbolImage.image?
+                                        .font(.system(size: 20, weight: .regular))
+                                        .foregroundStyle(Color(uiColor: symbolImage.type == .none ? .placeholderText : .label))
+                                }
+                                .frame(width: 24, height: 24)
+                                .labelStyle(.iconOnly)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityValue(symbol.isEmpty ? "Not Set" : symbol)
+                        }
+                    }
+                }
             }
         }
         .animation(.default, value: isOnCustomize)
+        .animation(.default, value: userSettings.liveActivityIslandIcons?.symbol)
+        .sheet(isPresented: $isShowingSymbolPicker) {
+            SymbolPicker(symbolPickerText, showCustomSymbols: false) { symbol in
+                userSettings.liveActivityIslandIcons?.symbol = symbol
+                isShowingSymbolPicker = false
+            }
+        }
         .navigationTitle("Dynamic Island Icons")
         .navigationBarTitleDisplayMode(.inline)
     }

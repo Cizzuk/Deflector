@@ -104,6 +104,7 @@ struct DeflectorActivityWidget: Widget {
 
             if let dynamicIsland {
                 let islandIcons = context.attributes.islandIcons ?? .deviceDefault
+                let islandIconSymbol = islandIcons.symbol ?? deflectorSymbol
                 let buttons = {
                     if let islandButtons = context.state.islandButtons {
                         return islandButtons
@@ -118,7 +119,7 @@ struct DeflectorActivityWidget: Widget {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .compactLeading:
                     if islandIcons.compactLeading {
-                        Image(systemName: deflectorSymbol)
+                        Image(systemName: islandIconSymbol)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 18, height: 18)
@@ -130,7 +131,7 @@ struct DeflectorActivityWidget: Widget {
                     }
                 case .compactTrailing:
                     if islandIcons.compactTrailing {
-                        Image(systemName: islandIcons.compactLeading ? "square.2.layers.3d" : deflectorSymbol)
+                        Image(systemName: islandIcons.compactLeading ? "square.2.layers.3d" : islandIconSymbol)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 18, height: 18)
@@ -142,7 +143,7 @@ struct DeflectorActivityWidget: Widget {
                     }
                 case .minimal:
                     if islandIcons.minimal {
-                        Image(systemName: deflectorSymbol)
+                        Image(systemName: islandIconSymbol)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 18, height: 18)
