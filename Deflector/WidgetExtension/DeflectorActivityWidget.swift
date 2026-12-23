@@ -20,9 +20,8 @@ struct DeflectorActivityWidget: Widget {
 
         var body: some View {
             let horizontalPadding: CGFloat = activityFamily == .small ? 0 : isDynamicIsland ? 20 : 40
-            let outerPadding: CGFloat = isDynamicIsland ? 0 : 20
-            let topPadding: CGFloat = outerPadding
-            let bottomPadding: CGFloat = isDynamicIsland ? (showLabel ? 15 : 18) : outerPadding
+            let topPadding: CGFloat = isDynamicIsland ? 0 : 20
+            let bottomPadding: CGFloat = isDynamicIsland ? (showLabel ? 15 : 18) : 20
 
             HStack(spacing: 0) {
                 ForEach(buttons) { button in
@@ -65,8 +64,8 @@ struct DeflectorActivityWidget: Widget {
                                     .foregroundStyle(color)
                             }
                         }
-                        .padding(.leading, (isFirst ? horizontalPadding : 0) + outerPadding)
-                        .padding(.trailing, (isLast ? horizontalPadding : 0) + outerPadding)
+                        .padding(.leading, isFirst ? horizontalPadding : 0)
+                        .padding(.trailing, isLast ? horizontalPadding : 0)
                         .padding(.top, topPadding)
                         .padding(.bottom, bottomPadding)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
