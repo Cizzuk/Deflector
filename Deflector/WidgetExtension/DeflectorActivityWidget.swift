@@ -19,7 +19,7 @@ struct DeflectorActivityWidget: Widget {
         var isDynamicIsland: Bool = false
 
         var body: some View {
-            let horizontalPadding: CGFloat = activityFamily == .small ? 0 : isDynamicIsland ? 20 : 40
+            let horizontalPadding: CGFloat = activityFamily == .small ? 0 : 40
             let topPadding: CGFloat = isDynamicIsland ? 0 : 20
             let bottomPadding: CGFloat = isDynamicIsland ? (showLabel ? 15 : 18) : 20
 
@@ -68,12 +68,16 @@ struct DeflectorActivityWidget: Widget {
                         .padding(.trailing, isLast ? horizontalPadding : 0)
                         .padding(.top, topPadding)
                         .padding(.bottom, bottomPadding)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .containerRelativeFrame(.horizontal) { containerWidth, _ in
+                            let count = CGFloat(max(buttons.count, 1))
+                            let unitWidth = max((containerWidth - horizontalPadding * 2) / count, 0)
+                            return unitWidth + (isFirst ? horizontalPadding : 0) + (isLast ? horizontalPadding : 0)
+                        }
+                        .frame(maxHeight: .infinity)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .tint(ColorHelper.uInt32ToColor(button.color))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
