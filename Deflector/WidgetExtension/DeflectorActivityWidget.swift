@@ -132,7 +132,7 @@ struct DeflectorActivityWidget: Widget {
                     }
                 case .compactTrailing:
                     let compactTrailingSymbol = {
-                        if islandIcons.compactTrailing {
+                        if islandIcons.compactLeading {
                             if islandIcons.symbol == defaultShortcutSymbol {
                                 return deflectorSymbol
                             } else {
