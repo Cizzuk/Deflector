@@ -13,7 +13,7 @@ import WidgetKit
 nonisolated struct DeflectorActivityButton: Codable, Equatable, Hashable, Identifiable {
     var id: UUID = UUID()
     var shortcutName: String
-    var symbol: String = defaultShortcutSymbol
+    var symbol: String = defaultShortcutSymbolFill
     var color: UInt32 = 0xFFFF_FFFF
 }
 
@@ -22,6 +22,7 @@ struct DeflectorActivityIslandIcons: Codable, Equatable, Hashable {
     var compactTrailing: Bool
     var minimal: Bool
     var symbol: String? = nil
+    var symbolColor: UInt32? = nil
 
     static let deviceDefault: DeflectorActivityIslandIcons = {
         let placementForModel: [DynamicIslandMode] = {

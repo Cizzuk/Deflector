@@ -14,7 +14,7 @@ struct LiveActivityIslandIconSettingsView: View {
     @State private var isOnCustomize = UserSettings.shared.liveActivityIslandIcons != nil
     @State private var previewType: DeviceInfo.DynamicIslandType = DeviceInfo.dynamicIslandType
     @State private var isShowingSymbolPicker = false
-    @State private var symbolPickerText: String = deflectorSymbol
+    @State private var symbolPickerText: String = defaultShortcutSymbol
 
     var body: some View {
         List {
@@ -40,7 +40,8 @@ struct LiveActivityIslandIconSettingsView: View {
                             compactTrailing: .constant(userSettings.liveActivityIslandIcons?.compactTrailing ?? false),
                             minimal: .constant(userSettings.liveActivityIslandIcons?.minimal ?? false),
                             dynamicIslandType: $previewType,
-                            symbol: userSettings.liveActivityIslandIcons?.symbol ?? deflectorSymbol
+                            symbol: userSettings.liveActivityIslandIcons?.symbol ?? deflectorSymbol,
+                            color: ColorHelper.uInt32ToColor(userSettings.liveActivityIslandIcons?.symbolColor ?? 0x3366_FFFF)
                         )
                     }
                     .accessibilityElement(children: .combine)
@@ -97,6 +98,7 @@ struct LiveActivityIslandIconSettingsView: View {
                             get: { userSettings.liveActivityIslandIcons?.symbol != nil },
                             set: { isOn in
                                 userSettings.liveActivityIslandIcons?.symbol = isOn ? defaultShortcutSymbol : nil
+                                userSettings.liveActivityIslandIcons?.symbolColor = isOn ? 0xFFFF_FFFF : nil
                             }
                         )
                     ) {
@@ -105,9 +107,17 @@ struct LiveActivityIslandIconSettingsView: View {
                     .tint(.dropblue)
 
                     if let symbol = userSettings.liveActivityIslandIcons?.symbol {
-                        HStack {
+                        HStack(spacing: 20) {
                             Text("Symbol")
                             Spacer()
+                            UInt32ColorPicker(
+                                "Color",
+                                selection: Binding(
+                                    get: { userSettings.liveActivityIslandIcons?.symbolColor ?? 0x3366_FFFF },
+                                    set: { userSettings.liveActivityIslandIcons?.symbolColor = $0 }
+                                )
+                            )
+                            .labelsHidden()
                             Button(action: {
                                 symbolPickerText = symbol
                                 isShowingSymbolPicker = true

@@ -17,7 +17,7 @@ struct DeflectionEntry: TimelineEntry {
 
 struct DeflectionProvider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> DeflectionEntry {
-        .init(shortcutName: "Shortcut", symbol: defaultShortcutSymbol)
+        .init(shortcutName: "Shortcut", symbol: defaultShortcutSymbolFill)
     }
 
     func snapshot(
@@ -26,7 +26,7 @@ struct DeflectionProvider: AppIntentTimelineProvider {
     ) async -> DeflectionEntry {
         .init(
             shortcutName: configuration.shortcutName,
-            symbol: getSymbol(for: configuration.shortcutName) ?? defaultShortcutSymbol
+            symbol: getSymbol(for: configuration.shortcutName) ?? defaultShortcutSymbolFill
         )
     }
 
@@ -36,7 +36,7 @@ struct DeflectionProvider: AppIntentTimelineProvider {
     ) async -> Timeline<DeflectionEntry> {
         let entry = DeflectionEntry(
             shortcutName: configuration.shortcutName,
-            symbol: getSymbol(for: configuration.shortcutName) ?? defaultShortcutSymbol
+            symbol: getSymbol(for: configuration.shortcutName) ?? defaultShortcutSymbolFill
         )
 
         return Timeline(entries: [entry], policy: .never)

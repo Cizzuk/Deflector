@@ -8,4 +8,5 @@
 let appGroupID = "group.net.cizzuk.deflector"
 
 nonisolated let deflectorSymbol = "suit.diamond"
-nonisolated let defaultShortcutSymbol = "square.2.layers.3d.fill"
+nonisolated let defaultShortcutSymbol = "square.2.layers.3d"
+nonisolated let defaultShortcutSymbolFill = "square.2.layers.3d.fill"

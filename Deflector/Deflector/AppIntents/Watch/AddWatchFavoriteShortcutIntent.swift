@@ -17,7 +17,7 @@ struct AddWatchFavoriteShortcutIntent: AppIntent {
 
     @Parameter(title: "Symbol", description: "Name of the symbol in SF Symbols", default: "square.2.layers.3d.fill")
     var symbol: String?
-    
+
     @Parameter(title: "Type", description: "Type of the shortcut", default: .button)
     var requestType: WCAppContext.FavoriteShortcut.RequestType
 
@@ -42,7 +42,7 @@ struct AddWatchFavoriteShortcutIntent: AppIntent {
 
         let newShortcut = WCAppContext.FavoriteShortcut(
             shortcutName: shortcutName,
-            symbol: symbol ?? defaultShortcutSymbol,
+            symbol: symbol ?? defaultShortcutSymbolFill,
             requestType: requestType
         )
 

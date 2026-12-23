@@ -33,7 +33,7 @@ struct AddLiveActivityShortcutIntent: AppIntent {
 
         let newButton = DeflectorActivityButton(
             shortcutName: shortcutName,
-            symbol: symbol ?? defaultShortcutSymbol,
+            symbol: symbol ?? defaultShortcutSymbolFill,
             color: ColorHelper.colorCodeToUInt32(color ?? "FFFFFFFF") ?? 0xFFFF_FFFF
         )
 

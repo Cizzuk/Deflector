@@ -105,6 +105,7 @@ struct DeflectorActivityWidget: Widget {
             if let dynamicIsland {
                 let islandIcons = context.attributes.islandIcons ?? .deviceDefault
                 let islandIconSymbol = islandIcons.symbol ?? deflectorSymbol
+                let islandIconColor = ColorHelper.uInt32ToColor(islandIcons.symbolColor ?? 0x3366_FFFF)
                 let buttons = {
                     if let islandButtons = context.state.islandButtons {
                         return islandButtons
@@ -124,19 +125,30 @@ struct DeflectorActivityWidget: Widget {
                             .scaledToFit()
                             .frame(width: 18, height: 18)
                             .fontWeight(.regular)
-                            .foregroundStyle(.dropblue)
+                            .foregroundStyle(islandIconColor)
                             .padding(.horizontal, 2)
                     } else {
                         EmptyView().frame(width: 0, height: 0)
                     }
                 case .compactTrailing:
+                    let compactTrailingSymbol = {
+                        if islandIcons.compactTrailing {
+                            if islandIcons.symbol == defaultShortcutSymbol {
+                                return deflectorSymbol
+                            } else {
+                                return defaultShortcutSymbol
+                            }
+                        } else {
+                            return islandIconSymbol
+                        }
+                    }()
                     if islandIcons.compactTrailing {
-                        Image(systemName: islandIcons.compactLeading ? "square.2.layers.3d" : islandIconSymbol)
+                        Image(systemName: compactTrailingSymbol)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 18, height: 18)
                             .fontWeight(.regular)
-                            .foregroundStyle(.dropblue)
+                            .foregroundStyle(islandIconColor)
                             .padding(.horizontal, 2)
                     } else {
                         EmptyView().frame(width: 0, height: 0)
@@ -148,7 +160,7 @@ struct DeflectorActivityWidget: Widget {
                             .scaledToFit()
                             .frame(width: 18, height: 18)
                             .fontWeight(.regular)
-                            .foregroundStyle(.dropblue)
+                            .foregroundStyle(islandIconColor)
                             .padding(.horizontal, 2)
                     } else {
                         EmptyView().frame(width: 0, height: 0)

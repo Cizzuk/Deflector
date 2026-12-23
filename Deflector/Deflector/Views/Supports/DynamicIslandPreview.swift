@@ -16,19 +16,22 @@ struct DynamicIslandPreview: View {
     @Binding var minimal: Bool
     @Binding var dynamicIslandType: DeviceInfo.DynamicIslandType
     var symbol: String = deflectorSymbol
+    var color: Color = .dropblue
 
     init(
         compactLeading: Binding<Bool>,
         compactTrailing: Binding<Bool>,
         minimal: Binding<Bool>,
         dynamicIslandType: Binding<DeviceInfo.DynamicIslandType> = .constant(DeviceInfo.dynamicIslandType),
-        symbol: String = deflectorSymbol
+        symbol: String = deflectorSymbol,
+        color: Color = .dropblue
     ) {
         self._compactLeading = compactLeading
         self._compactTrailing = compactTrailing
         self._minimal = minimal
         self._dynamicIslandType = dynamicIslandType
         self.symbol = symbol
+        self.color = color
     }
 
     private func makeHorizontalIsland(
@@ -57,7 +60,7 @@ struct DynamicIslandPreview: View {
                         .padding(.trailing, 2)
                         .frame(width: 18, height: 18)
                         .padding(.leading, 11)
-                        .foregroundStyle(.dropblue)
+                        .foregroundStyle(color)
                         .transition(.blurReplace)
                 } else if trailing {
                     Spacer().frame(width: 21)
@@ -68,14 +71,25 @@ struct DynamicIslandPreview: View {
                 Spacer().frame(width: centerMargin)
 
                 if trailing {
-                    Image(systemName: leading ? "square.2.layers.3d" : symbol)
+                    let trailingSymbol = {
+                        if leading {
+                            if symbol == defaultShortcutSymbol {
+                                return deflectorSymbol
+                            } else {
+                                return defaultShortcutSymbol
+                            }
+                        } else {
+                            return symbol
+                        }
+                    }()
+                    Image(systemName: trailingSymbol)
                         .resizable()
                         .scaledToFit()
-                        .id(leading ? "square.2.layers.3d" : symbol)
+                        .id(trailingSymbol)
                         .padding(.leading, 2)
                         .frame(width: 18, height: 18)
                         .padding(.trailing, 11)
-                        .foregroundStyle(.dropblue)
+                        .foregroundStyle(color)
                         .transition(.blurReplace)
                 } else if leading {
                     Spacer().frame(width: 21)
@@ -112,20 +126,31 @@ struct DynamicIslandPreview: View {
                         .scaledToFit()
                         .frame(width: 18, height: 18)
                         .padding(.vertical, 8)
-                        .foregroundStyle(.dropblue)
+                        .foregroundStyle(color)
                         .transition(.blurReplace)
                 } else {
                     Spacer().frame(width: 38, height: 34)
                 }
 
                 if trailing {
-                    Image(systemName: leading ? "square.2.layers.3d" : symbol)
+                    let trailingSymbol = {
+                        if leading {
+                            if symbol == defaultShortcutSymbol {
+                                return deflectorSymbol
+                            } else {
+                                return defaultShortcutSymbol
+                            }
+                        } else {
+                            return symbol
+                        }
+                    }()
+                    Image(systemName: trailingSymbol)
                         .resizable()
                         .scaledToFit()
-                        .id(leading ? "square.2.layers.3d" : symbol)
+                        .id(trailingSymbol)
                         .frame(width: 18, height: 18)
                         .padding(.vertical, 8)
-                        .foregroundStyle(.dropblue)
+                        .foregroundStyle(color)
                         .transition(.blurReplace)
                 } else {
                     // Spacer().frame(width: 38, height: 34) // iOS 27 SDK
