@@ -72,17 +72,23 @@ final class WatchConnectivityService: NSObject, ObservableObject {
             resendApplicationContext()
 
         case .deflection(let shortcutName):
-            Task {
-                await DeflectionService.shared.runShortcut(shortcutName: shortcutName, ignoreCooldown: true)
+            if let shortcut = applicationContext.favoriteShortcuts.first(where: { $0.shortcutName == shortcutName }) {
+                guard shortcut.requestType == .button else { return }
+                Task {
+                    await DeflectionService.shared.runShortcut(shortcutName: shortcutName, ignoreCooldown: true)
+                }
             }
 
         case .deflectionWithInput(let shortcutName, let input):
-            Task {
-                await DeflectionService.shared.runShortcut(
-                    shortcutName: shortcutName,
-                    shortcutInput: input,
-                    ignoreCooldown: true
-                )
+            if let shortcut = applicationContext.favoriteShortcuts.first(where: { $0.shortcutName == shortcutName }) {
+                guard shortcut.requestType == .input else { return }
+                Task {
+                    await DeflectionService.shared.runShortcut(
+                        shortcutName: shortcutName,
+                        shortcutInput: input,
+                        ignoreCooldown: true
+                    )
+                }
             }
         }
     }
