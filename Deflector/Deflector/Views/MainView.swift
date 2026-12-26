@@ -145,5 +145,6 @@ struct MainView: View {
                 }
             }
         }
+        .requestDeclaredAgeRangeIfNeeded()
     }
 }

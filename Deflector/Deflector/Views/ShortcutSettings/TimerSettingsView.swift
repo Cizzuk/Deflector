@@ -38,7 +38,7 @@ struct TimerSettingsView: View {
                                 }
                             }
                         } icon: {
-                            Image(systemName: defaultShortcutSymbol)
+                            Image(systemName: defaultShortcutSymbolFill)
                                 .accessibilityHidden(true)
                                 .foregroundStyle(Color(uiColor: .label))
                         }
@@ -120,10 +120,10 @@ struct TimerEditorView: View {
                                 Text("Not Set")
                                     .foregroundStyle(Color(uiColor: .placeholderText))
                             } icon: {
-                                Image(systemName: defaultShortcutSymbol)
+                                Image(systemName: defaultShortcutSymbolFill)
                             }
                         } else {
-                            Label(vm.shortcutName, systemImage: defaultShortcutSymbol)
+                            Label(vm.shortcutName, systemImage: defaultShortcutSymbolFill)
                                 .lineLimit(1)
                         }
                     }

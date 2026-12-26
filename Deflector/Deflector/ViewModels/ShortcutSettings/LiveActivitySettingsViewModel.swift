@@ -52,7 +52,7 @@ class LiveActivitySettingsViewModel: ObservableObject {
             UINotificationFeedbackGenerator().notificationOccurred(.error)
             switch error {
             case .attributesTooLarge:
-                errorMessage = "Unable to start the activity because the data of the shortcuts are too large."
+                errorMessage = "Unable to start the activity because the data of the shortcuts are too large. Please reduce the number of shortcuts."
             case .denied:
                 errorMessage = "Unable to start the activity because Live Activities are disabled in Settings."
             case .globalMaximumExceeded:
@@ -67,7 +67,7 @@ class LiveActivitySettingsViewModel: ObservableObject {
 
             let nsError = error as NSError
             if nsError.domain == "ActivityKit.ActivityPayloadError" && nsError.code == 0 {
-                errorMessage = "Unable to start the activity because the data of the shortcuts are too large."
+                errorMessage = "Unable to start the activity because the data of the shortcuts are too large. Please reduce the number of shortcuts."
             } else {
                 errorMessage = "Failed to start Live Activity: \(error.localizedDescription)"
             }

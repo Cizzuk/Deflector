@@ -21,10 +21,10 @@ struct SideButtonSettingsView: View {
                                 Text("Not Set")
                                     .foregroundStyle(Color(uiColor: .placeholderText))
                             } icon: {
-                                Image(systemName: defaultShortcutSymbol)
+                                Image(systemName: defaultShortcutSymbolFill)
                             }
                         } else {
-                            Label(userSettings.sideButtonShortcutName, systemImage: defaultShortcutSymbol)
+                            Label(userSettings.sideButtonShortcutName, systemImage: defaultShortcutSymbolFill)
                                 .lineLimit(1)
                         }
                     }

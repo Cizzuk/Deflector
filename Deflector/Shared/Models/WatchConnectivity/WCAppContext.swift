@@ -13,7 +13,7 @@ struct WCAppContext: Codable, Equatable {
 
     struct FavoriteShortcut: Codable, Equatable, Identifiable {
         var shortcutName: String
-        var symbol: String = defaultShortcutSymbol
+        var symbol: String = defaultShortcutSymbolFill
         var requestType: RequestType? = .default
 
         var id: String { return shortcutName }

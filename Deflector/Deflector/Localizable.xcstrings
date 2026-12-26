@@ -518,6 +518,16 @@
         }
       }
     },
+    "Change Icon" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アイコンを変更する"
+          }
+        }
+      }
+    },
     "Cizzuk" : {
       "localizations" : {
         "en" : {
@@ -2194,12 +2204,12 @@
         }
       }
     },
-    "Unable to start the activity because the data of the shortcuts are too large." : {
+    "Unable to start the activity because the data of the shortcuts are too large. Please reduce the number of shortcuts." : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ショートカットのデータが大きすぎるため、アクティビティを開始できません。"
+            "value" : "ショートカットのデータが大きすぎるため、アクティビティを開始できません。ショートカットの数を減らしてください。"
           }
         }
       }
